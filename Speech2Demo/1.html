@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simple Website</title>
+  <meta name="description" content="A simple responsive website template." />
+
+  <style>
+    :root{
+      --bg:#0b0f17;
+      --panel:#111827;
+      --text:#e5e7eb;
+      --muted:#9ca3af;
+      --accent:#60a5fa;
+      --border:rgba(255,255,255,.10);
+      --shadow: 0 18px 60px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background: radial-gradient(1200px 500px at 20% -10%, rgba(96,165,250,.25), transparent 60%),
+                  radial-gradient(900px 400px at 90% 0%, rgba(52,211,153,.18), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.55;
+    }
+    a{ color:inherit; text-decoration:none; }
+    .container{ width:min(1100px, 92vw); margin:0 auto; }
+
+    /* Header */
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+      background: rgba(11,15,23,.65);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 14px 0;
+      gap: 14px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:700;
+      letter-spacing:.2px;
+    }
+    .logo{
+      width:34px;height:34px;border-radius:12px;
+      background: linear-gradient(135deg, rgba(96,165,250,1), rgba(52,211,153,1));
+      box-shadow: var(--shadow);
+    }
+    nav ul{
+      list-style:none;
+      display:flex;
+      gap: 14px;
+      padding:0;
+      margin:0;
+      align-items:center;
+    }
+    nav a{
+      padding:10px 12px;
+      border-radius: 12px;
+      color: var(--muted);
+    }
+    nav a:hover{ background: rgba(255,255,255,.06); color: var(--text); }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      cursor:pointer;
+      transition: transform .05s ease, background .2s ease;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .btn:hover{ background: rgba(255,255,255,.10); }
+    .btn:active{ transform: translateY(1px); }
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(96,165,250,.95), rgba(52,211,153,.80));
+      border: none;
+      color: #061018;
+      font-weight: 700;
+    }
+    .btn.primary:hover{ filter: brightness(1.03); }
+
+    /* Mobile menu */
+    .menu-btn{ display:none; }
+    @media (max-width: 820px){
+      nav ul{ display:none; }
+      .menu-btn{ display:inline-flex; }
+      nav.open ul{
+        display:flex;
+        position:absolute;
+        left: 4vw;
+        right: 4vw;
+        top: 62px;
+        flex-direction:column;
+        background: rgba(17,24,39,.95);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 10px;
+        box-shadow: var(--shadow);
+      }
+      nav.open ul a{ width:100%; }
+    }
+
+    /* Hero */
+    .hero{
+      padding: 64px 0 28px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    h1{
+      font-size: clamp(28px, 3.6vw, 48px);
+      line-height:1.1;
+      margin: 0 0 12px;
+      letter-spacing:-.6px;
+    }
+    .lead{
+      color: var(--muted);
+      font-size: 16px;
+      margin: 0 0 18px;
+      max-width: 60ch;
+    }
+    .hero-actions{ display:flex; gap: 10px; flex-wrap: wrap; }
+    .card{
+      background: rgba(17,24,39,.85);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+    .stats{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .stat{
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.04);
+    }
+    .stat b{ display:block; font-size: 18px; }
+    .stat span{ color: var(--muted); font-size: 13px; }
+
+    @media (max-width: 900px){
+      .hero-grid{ grid-template-columns: 1fr; }
+    }
+
+    /* Sections */
+    section{ padding: 36px 0; }
+    .section-title{
+      display:flex;
+      align-items:baseline;
+      justify-content:space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    h2{ margin:0; font-size: 20px; letter-spacing: -.2px; }
+    .section-title p{ margin:0; color: var(--muted); font-size: 14px; }
+
+    .features{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .feature h3{
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+    .feature p{
+      margin:0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    @media (max-width: 900px){
+      .features{ grid-template-columns: 1fr; }
+    }
+
+    /* Contact */
+    form{
+      display:grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    label{ font-size: 13px; color: var(--muted); }
+    input, textarea{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      outline:none;
+    }
+    input:focus, textarea:focus{
+      border-color: rgba(96,165,250,.55);
+      box-shadow: 0 0 0 3px rgba(96,165,250,.15);
+    }
+    textarea{ min-height: 110px; resize: vertical; }
+
+    /* Footer */
+    footer{
+      border-top: 1px solid var(--border);
+      padding: 22px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .footer-row{
+      display:flex;
+      justify-content:space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items:center;
+    }
+    .pill{
+      display:inline-flex;
+      gap: 8px;
+      align-items:center;
+      padding: 8px 10px;
+      border:1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255,255,255,.04);
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Go to home">
+        <span class="logo" aria-hidden="true"></span>
+        <span>MyWebsite</span>
+      </a>
+
+      <nav id="nav">
+        <button class="btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">
+          ☰ Menu
+        </button>
+
+        <ul id="menu">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a class="btn primary" href="#contact">Get Started</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home" class="container">
+    <div class="hero">
+      <div class="hero-grid">
+        <div class="card">
+          <h1>Build a clean website in one file.</h1>
+          <p class="lead">
+            This is a responsive HTML template with a sticky navbar, feature cards, and a contact form.
+            Edit the text, change the colors, and you’re done.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#features">Explore Features</a>
+            <a class="btn" href="#contact">Contact Us</a>
+          </div>
+
+          <div class="stats" aria-label="Quick stats">
+            <div class="stat"><b>Fast</b><span>Lightweight, no frameworks</span></div>
+            <div class="stat"><b>Responsive</b><span>Works on mobile & desktop</span></div>
+            <div class="stat"><b>Modern</b><span>Nice UI with CSS only</span></div>
+            <div class="stat"><b>Simple</b><span>Single file starter</span></div>
+          </div>
+        </div>
+
+        <aside class="card">
+          <h2 style="margin:0 0 10px;">What’s inside</h2>
+          <div class="pill">✅ Sticky navbar</div><br/><br/>
+          <div class="pill">✅ Mobile menu</div><br/><br/>
+          <div class="pill">✅ Feature grid</div><br/><br/>
+          <div class="pill">✅ Contact form</div><br/><br/>
+          <div class="pill">✅ Smooth scrolling</div>
+        </aside>
+      </div>
+    </div>
+
+    <section id="features">
+      <div class="section-title">
+        <h2>Features</h2>
+        <p>Swap icons/text to match your brand</p>
+      </div>
+
+      <div class="features">
+        <div class="card feature">
+          <h3>Clean layout</h3>
+          <p>Simple spacing, readable typography, and tasteful shadows.</p>
+        </div>
+        <div class="card feature">
+          <h3>Responsive design</h3>
+          <p>Grid collapses nicely for phones, tablets, and desktops.</p>
+        </div>
+        <div class="card feature">
+          <h3>Easy to edit</h3>
+          <p>Everything is inside one HTML file—no build step.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-title">
+        <h2>About</h2>
+        <p>Write your story here</p>
+      </div>
+      <div class="card">
+        <p style="margin:0; color:var(--muted);">
+          Replace this text with your company or personal bio. You can add images, more sections,
+          or connect the contact form to your backend later.
+        </p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-title">
+        <h2>Contact</h2>
+        <p>This demo form uses JavaScript (no backend)</p>
+      </div>
+
+      <div class="card">
+        <form id="contactForm">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" name="name" placeholder="Your name" required />
+          </div>
+
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="How can we help?" required></textarea>
+          </div>
+
+          <button class="btn primary" type="submit">Send Message</button>
+          <div id="status" role="status" style="color:var(--muted); font-size:13px;"></div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container footer-row">
+        <div>© <span id="year"></span> MyWebsite. All rights reserved.</div>
+        <div class="pill">Made with HTML + CSS</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href');
+        const el = document.querySelector(id);
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        // close mobile menu after click
+        nav.classList.remove('open');
+        menuBtn?.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Mobile menu toggle
+    const nav = document.getElementById('nav');
+    const menuBtn = document.getElementById('menuBtn');
+    menuBtn?.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Demo contact form handler (no backend)
+    const form = document.getElementById('contactForm');
+    const statusEl = document.getElementById('status');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+
+      statusEl.textContent = "Thanks! (Demo) Your message was captured in the console.";
+      console.log("Contact form submission:", data);
+
+      form.reset();
+    });
+  </script>
+</body>
+</html>

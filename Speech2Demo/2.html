@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Grade 9 English • Complex Sentences Lab</title>
+  <meta name="description" content="A modern Grade 9 English site focused on complex sentence grammar." />
+
+  <style>
+    /* ====== Modern CSS (2025-ish): design tokens + fluid type + glass + gradients ====== */
+    :root{
+      color-scheme: dark;
+      --bg0:#070A12;
+      --bg1:#0B1020;
+      --panel: rgba(255,255,255,.06);
+      --panel2: rgba(255,255,255,.08);
+      --stroke: rgba(255,255,255,.12);
+      --text:#EEF2FF;
+      --muted: rgba(238,242,255,.72);
+      --muted2: rgba(238,242,255,.55);
+      --accent:#7C5CFF;
+      --accent2:#39D5FF;
+      --good:#35E3A1;
+      --warn:#FFD166;
+      --bad:#FF5C7A;
+
+      --r16:16px;
+      --r20:20px;
+      --r24:24px;
+      --shadow: 0 24px 80px rgba(0,0,0,.45);
+      --shadow2: 0 14px 45px rgba(0,0,0,.35);
+
+      /* fluid typography */
+      --step--1: clamp(.90rem, .84rem + .25vw, 1.00rem);
+      --step-0:  clamp(1.00rem, .95rem + .35vw, 1.10rem);
+      --step-1:  clamp(1.15rem, 1.05rem + .60vw, 1.40rem);
+      --step-2:  clamp(1.38rem, 1.22rem + 1.00vw, 1.85rem);
+      --step-3:  clamp(1.75rem, 1.45rem + 1.90vw, 2.60rem);
+      --step-4:  clamp(2.20rem, 1.85rem + 2.80vw, 3.40rem);
+
+      /* spacing scale */
+      --s1: 6px;
+      --s2: 10px;
+      --s3: 14px;
+      --s4: 18px;
+      --s5: 24px;
+      --s6: 32px;
+      --s7: 42px;
+      --s8: 56px;
+    }
+
+    *{ box-sizing:border-box; }
+    html, body{ height:100%; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(1200px 680px at 20% -10%, rgba(124,92,255,.28), transparent 62%),
+        radial-gradient(900px 520px at 95% 0%, rgba(57,213,255,.22), transparent 58%),
+        radial-gradient(1000px 700px at 70% 120%, rgba(53,227,161,.12), transparent 62%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      color:var(--text);
+      line-height:1.55;
+      overflow-x:hidden;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    .container{ width:min(1120px, 92vw); margin:0 auto; }
+
+    /* ====== Header ====== */
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7,10,18,.55);
+      border-bottom: 1px solid var(--stroke);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: var(--s4);
+      padding: var(--s3) 0;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 12px;
+      font-weight: 760;
+      letter-spacing: .2px;
+    }
+    .mark{
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      background:
+        radial-gradient(14px 14px at 30% 30%, rgba(255,255,255,.85), transparent 65%),
+        linear-gradient(135deg, rgba(124,92,255,1), rgba(57,213,255,1));
+      box-shadow: var(--shadow2);
+      border: 1px solid rgba(255,255,255,.18);
+    }
+    .navlinks{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content:flex-end;
+    }
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.05);
+      color: var(--muted);
+      transition: transform .06s ease, background .18s ease, border-color .18s ease;
+      user-select:none;
+      cursor:pointer;
+    }
+    .chip:hover{ background: rgba(255,255,255,.085); border-color: rgba(255,255,255,.18); }
+    .chip:active{ transform: translateY(1px); }
+    .chip.primary{
+      background: linear-gradient(135deg, rgba(124,92,255,.92), rgba(57,213,255,.62));
+      border: 1px solid rgba(255,255,255,.20);
+      color: #07101E;
+      font-weight: 750;
+    }
+    .menuBtn{ display:none; }
+
+    @media (max-width: 860px){
+      .menuBtn{ display:inline-flex; }
+      .navlinks{ display:none; }
+      .navlinks.open{
+        display:flex;
+        position:absolute;
+        left: 4vw;
+        right: 4vw;
+        top: 64px;
+        padding: 12px;
+        border-radius: 18px;
+        border: 1px solid var(--stroke);
+        background: rgba(12,16,32,.92);
+        backdrop-filter: blur(14px);
+        box-shadow: var(--shadow);
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .navlinks.open .chip{ justify-content: space-between; }
+    }
+
+    /* ====== Layout cards ====== */
+    .grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: var(--s5);
+      align-items:start;
+    }
+    @media (max-width: 980px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      border-radius: var(--r24);
+      border: 1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.05));
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+      position:relative;
+    }
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:
+        radial-gradient(600px 200px at 20% 0%, rgba(124,92,255,.18), transparent 60%),
+        radial-gradient(520px 220px at 90% 15%, rgba(57,213,255,.14), transparent 58%);
+      pointer-events:none;
+      opacity:.9;
+    }
+    .card > *{ position:relative; }
+    .cardPad{ padding: var(--s6); }
+    @media (max-width: 560px){
+      .cardPad{ padding: var(--s5); }
+    }
+
+    /* ====== Hero ====== */
+    .hero{
+      padding: clamp(26px, 4vw, 42px) 0 var(--s6);
+    }
+    h1{
+      font-size: var(--step-4);
+      line-height: 1.05;
+      margin: 0 0 var(--s3);
+      letter-spacing: -.8px;
+    }
+    .sub{
+      font-size: var(--step-0);
+      color: var(--muted);
+      margin: 0 0 var(--s5);
+      max-width: 66ch;
+    }
+    .kpis{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: var(--s5);
+    }
+    @media (max-width: 560px){
+      .kpis{ grid-template-columns: 1fr; }
+    }
+    .kpi{
+      padding: 14px;
+      border-radius: 18px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+    }
+    .kpi b{ display:block; font-size: 1.05rem; }
+    .kpi span{ color: var(--muted2); font-size: .9rem; }
+
+    .actions{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items:center;
+    }
+
+    /* ====== Pills & badges ====== */
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      font-size: .88rem;
+    }
+    .dot{ width:8px; height:8px; border-radius:99px; background: var(--good); box-shadow: 0 0 0 4px rgba(53,227,161,.15); }
+
+    /* ====== Tabs ====== */
+    .tabs{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: var(--s4);
+    }
+    .tab{
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      cursor:pointer;
+      user-select:none;
+      transition: background .18s ease, border-color .18s ease;
+      font-weight: 650;
+      font-size: .95rem;
+    }
+    .tab[aria-selected="true"]{
+      background: linear-gradient(135deg, rgba(124,92,255,.55), rgba(57,213,255,.22));
+      border-color: rgba(255,255,255,.20);
+      color: var(--text);
+    }
+
+    /* ====== Content blocks ====== */
+    h2{
+      margin: 0 0 10px;
+      font-size: var(--step-2);
+      letter-spacing:-.3px;
+    }
+    h3{
+      margin: 0 0 8px;
+      font-size: var(--step-1);
+      letter-spacing:-.2px;
+    }
+    .muted{ color: var(--muted); }
+    .hr{
+      height:1px;
+      background: rgba(255,255,255,.10);
+      margin: var(--s5) 0;
+    }
+    .callout{
+      display:grid;
+      gap: 8px;
+      padding: 14px;
+      border-radius: 18px;
+      border: 1px solid var(--stroke);
+      background:
+        radial-gradient(480px 220px at 10% 0%, rgba(255,209,102,.18), transparent 60%),
+        rgba(255,255,255,.04);
+    }
+    .callout b{ font-weight: 760; }
+
+    /* ====== Interactive practice ====== */
+    .stack{ display:grid; gap: 10px; }
+    textarea, input, select{
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      padding: 12px 12px;
+      outline: none;
+      font-size: var(--step--1);
+    }
+    textarea:focus, input:focus, select:focus{
+      border-color: rgba(124,92,255,.55);
+      box-shadow: 0 0 0 3px rgba(124,92,255,.18);
+    }
+    textarea{ min-height: 120px; resize: vertical; }
+
+    .row{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 560px){
+      .row{ grid-template-columns: 1fr; }
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      cursor:pointer;
+      user-select:none;
+      transition: transform .06s ease, background .18s ease, border-color .18s ease;
+      font-weight: 720;
+      letter-spacing:.2px;
+    }
+    .btn:hover{ background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.20); }
+    .btn:active{ transform: translateY(1px); }
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(124,92,255,.95), rgba(57,213,255,.62));
+      border: 1px solid rgba(255,255,255,.22);
+      color: #07101E;
+    }
+    .btn.ghost{
+      background: transparent;
+    }
+
+    .result{
+      border-radius: 18px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+      padding: 12px;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+    .result.good{ border-color: rgba(53,227,161,.35); }
+    .result.warn{ border-color: rgba(255,209,102,.35); }
+    .result.bad{  border-color: rgba(255,92,122,.35); }
+
+    .markups{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .tag{
+      font-size: .88rem;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+    }
+    .tag strong{ color: var(--text); font-weight: 760; }
+
+    /* ====== Footer ====== */
+    footer{
+      margin: var(--s7) 0 var(--s6);
+      color: var(--muted2);
+      font-size: .92rem;
+    }
+    .foot{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content:space-between;
+      align-items:center;
+      border-top: 1px solid var(--stroke);
+      padding-top: var(--s5);
+    }
+
+    /* Accessibility helpers */
+    .sr-only{
+      position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+      overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Complex Sentences Lab Home">
+        <span class="mark" aria-hidden="true"></span>
+        <span>Complex Sentences Lab</span>
+      </a>
+
+      <button class="chip menuBtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navlinks">
+        ☰ Menu
+      </button>
+
+      <nav class="navlinks" id="navlinks" aria-label="Primary">
+        <a class="chip" href="#learn">Learn</a>
+        <a class="chip" href="#practice">Practice</a>
+        <a class="chip" href="#quiz">Mini Quiz</a>
+        <a class="chip primary" href="#practice">Start Now →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="grid">
+        <div class="card">
+          <div class="cardPad">
+            <span class="badge"><span class="dot" aria-hidden="true"></span> Grade 9 • Grammar Focus</span>
+            <h1>Master complex sentences with confidence.</h1>
+            <p class="sub">
+              Learn how dependent clauses work, choose the right subordinating conjunction,
+              and avoid common errors like fragments and comma splices.
+            </p>
+
+            <div class="actions">
+              <a class="btn primary" href="#practice">Practice Builder</a>
+              <a class="btn ghost" href="#learn">See the Rules</a>
+              <span class="badge" title="Tip">✨ Try: “Although…, …”</span>
+            </div>
+
+            <div class="kpis" aria-label="Learning goals">
+              <div class="kpi"><b>Identify clauses</b><span>Independent vs. dependent</span></div>
+              <div class="kpi"><b>Use subordinators</b><span>because, although, when…</span></div>
+              <div class="kpi"><b>Punctuate correctly</b><span>Comma when the dependent clause comes first</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side card -->
+        <aside class="card">
+          <div class="cardPad">
+            <h3 style="margin-top:0;">Quick Rule</h3>
+            <div class="callout">
+              <b>Dependent clause first?</b>
+              <span class="muted">Use a comma after it.</span>
+              <span class="muted"><em>Because it was raining</em>, we stayed inside.</span>
+            </div>
+
+            <div class="hr"></div>
+
+            <h3>Subordinating Conjunctions</h3>
+            <p class="muted" style="margin:0 0 10px;">
+              These words introduce a dependent clause.
+            </p>
+            <div class="markups" aria-label="Common subordinators">
+              <span class="tag"><strong>because</strong> (reason)</span>
+              <span class="tag"><strong>although</strong> (contrast)</span>
+              <span class="tag"><strong>when</strong> (time)</span>
+              <span class="tag"><strong>if</strong> (condition)</span>
+              <span class="tag"><strong>since</strong> (time/reason)</span>
+              <span class="tag"><strong>while</strong> (time/contrast)</span>
+            </div>
+
+            <div class="hr"></div>
+
+            <p class="muted" style="margin:0;">
+              Goal: Write complex sentences that are clear, correct, and varied.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- LEARN -->
+    <section id="learn">
+      <div class="card">
+        <div class="cardPad">
+          <h2>Learn: Complex sentence basics</h2>
+
+          <div class="tabs" role="tablist" aria-label="Learn tabs">
+            <button class="tab" role="tab" aria-selected="true" aria-controls="panel-1" id="tab-1">What it is</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="panel-2" id="tab-2">Clause spotting</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="panel-3" id="tab-3">Punctuation</button>
+          </div>
+
+          <div id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+            <p class="muted" style="margin-top:0;">
+              A <strong>complex sentence</strong> has <strong>one independent clause</strong> (can stand alone)
+              and <strong>one dependent clause</strong> (cannot stand alone).
+            </p>
+            <div class="callout">
+              <b>Example</b>
+              <span class="muted"><strong>Independent:</strong> We stayed inside.</span>
+              <span class="muted"><strong>Dependent:</strong> Because it was raining.</span>
+              <span class="muted"><strong>Complex:</strong> We stayed inside <em>because it was raining</em>.</span>
+            </div>
+          </div>
+
+          <div id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+            <p class="muted" style="margin-top:0;">
+              A fast way to spot clauses is to look for a <strong>subject</strong> and a <strong>verb</strong>.
+              Dependent clauses often start with a subordinator (because, although, when…).
+            </p>
+            <div class="callout">
+              <b>Try it</b>
+              <span class="muted">In “Although <em>she studied</em>, <em>she felt</em> nervous,” both parts have subject + verb.</span>
+            </div>
+          </div>
+
+          <div id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+            <p class="muted" style="margin-top:0;">
+              Use a comma after a dependent clause <strong>only when it comes first</strong>.
+            </p>
+            <div class="row">
+              <div class="callout">
+                <b>Dependent first ✅</b>
+                <span class="muted"><em>When the bell rang</em>, the class began.</span>
+              </div>
+              <div class="callout">
+                <b>Dependent last ✅</b>
+                <span class="muted">The class began <em>when the bell rang</em>.</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PRACTICE -->
+    <section id="practice">
+      <div class="grid">
+        <div class="card">
+          <div class="cardPad">
+            <h2>Practice Builder</h2>
+            <p class="muted" style="margin-top:0;">
+              Combine two ideas into one complex sentence. Pick a subordinator, then write your sentence.
+            </p>
+
+            <div class="row" style="margin-top:12px;">
+              <div class="stack">
+                <label class="sr-only" for="independent">Independent clause</label>
+                <input id="independent" value="I finished my homework" />
+                <small class="muted2">Independent clause (can stand alone)</small>
+              </div>
+              <div class="stack">
+                <label class="sr-only" for="dependent">Dependent clause</label>
+                <input id="dependent" value="because I wanted to relax" />
+                <small class="muted2">Dependent clause (cannot stand alone)</small>
+              </div>
+            </div>
+
+            <div class="row" style="margin-top:10px;">
+              <div class="stack">
+                <label for="subordinator">Subordinator</label>
+                <select id="subordinator">
+                  <option value="because">because (reason)</option>
+                  <option value="although">although (contrast)</option>
+                  <option value="when">when (time)</option>
+                  <option value="if">if (condition)</option>
+                  <option value="since">since (time/reason)</option>
+                  <option value="while">while (time/contrast)</option>
+                </select>
+              </div>
+              <div class="stack">
+                <label for="order">Order</label>
+                <select id="order">
+                  <option value="ind-first">Independent clause first</option>
+                  <option value="dep-first">Dependent clause first (needs comma)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="stack" style="margin-top:10px;">
+              <label for="studentSentence">Your complex sentence</label>
+              <textarea id="studentSentence" placeholder="Write here…"></textarea>
+            </div>
+
+            <div class="actions" style="margin-top:10px;">
+              <button class="btn primary" id="buildBtn" type="button">Auto-Build Example</button>
+              <button class="btn" id="checkBtn" type="button">Check Grammar</button>
+              <button class="btn ghost" id="resetBtn" type="button">Reset</button>
+            </div>
+
+            <div id="feedback" class="result" style="margin-top:12px;" role="status">
+              Tip: Click “Auto-Build Example” to see a model complex sentence.
+            </div>
+
+            <div class="hr"></div>
+
+            <div class="callout">
+              <b>Common mistake to avoid</b>
+              <span class="muted">A dependent clause alone is a <strong>fragment</strong>:</span>
+              <span class="muted">❌ Because I wanted to relax.</span>
+              <span class="muted">✅ I finished my homework because I wanted to relax.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar practice -->
+        <aside class="card">
+          <div class="cardPad">
+            <h3 style="margin-top:0;">Sentence Stems (Grade 9)</h3>
+            <p class="muted" style="margin-top:0;">
+              Use these to create higher-level complex sentences.
+            </p>
+
+            <div class="markups" style="margin-top:10px;">
+              <span class="tag"><strong>Although</strong> I prepared, …</span>
+              <span class="tag"><strong>Because</strong> the evidence shows…, …</span>
+              <span class="tag"><strong>If</strong> we consider…, …</span>
+              <span class="tag"><strong>When</strong> the character realizes…, …</span>
+              <span class="tag"><strong>While</strong> some argue…, …</span>
+              <span class="tag"><strong>Since</strong> the data suggests…, …</span>
+            </div>
+
+            <div class="hr"></div>
+
+            <h3>Mini Checklist</h3>
+            <div class="stack">
+              <div class="badge"><span class="dot" aria-hidden="true"></span> Has 1 independent clause</div>
+              <div class="badge"><span class="dot" aria-hidden="true"></span> Has 1 dependent clause</div>
+              <div class="badge"><span class="dot" aria-hidden="true"></span> Uses a subordinator</div>
+              <div class="badge"><span class="dot" aria-hidden="true"></span> Comma correct (if dep-first)</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz">
+      <div class="card">
+        <div class="cardPad">
+          <h2>Mini Quiz (3 Questions)</h2>
+          <p class="muted" style="margin-top:0;">
+            Choose the best correction to make a proper complex sentence.
+          </p>
+
+          <div class="stack" style="margin-top:12px;">
+            <div class="callout">
+              <b>1) Fix the fragment:</b>
+              <span class="muted">Because the team practiced every day.</span>
+              <div class="row" style="margin-top:10px;">
+                <button class="btn ghost quiz" data-q="1" data-a="a">A) Because the team practiced every day, and they improved.</button>
+                <button class="btn ghost quiz" data-q="1" data-a="b">B) The team improved because the team practiced every day.</button>
+              </div>
+            </div>
+
+            <div class="callout">
+              <b>2) Choose correct comma use:</b>
+              <span class="muted">_____ I was tired, I finished the project.</span>
+              <div class="row" style="margin-top:10px;">
+                <button class="btn ghost quiz" data-q="2" data-a="a">A) Although, I was tired, I finished the project.</button>
+                <button class="btn ghost quiz" data-q="2" data-a="b">B) Although I was tired, I finished the project.</button>
+              </div>
+            </div>
+
+            <div class="callout">
+              <b>3) Pick the complex sentence:</b>
+              <div class="row" style="margin-top:10px;">
+                <button class="btn ghost quiz" data-q="3" data-a="a">A) I read the article, and I wrote a summary.</button>
+                <button class="btn ghost quiz" data-q="3" data-a="b">B) I wrote a summary after I read the article.</button>
+              </div>
+            </div>
+
+            <div id="quizResult" class="result" role="status">
+              Score: 0/3 — Click an option for each question.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="foot">
+        <div>© <span id="year"></span> Complex Sentences Lab • Grade 9 English</div>
+        <div class="badge">Built with modern CSS • No frameworks</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href');
+        const el = document.querySelector(id);
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        // close mobile menu
+        navlinks.classList.remove('open');
+        menuBtn?.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const navlinks = document.getElementById('navlinks');
+    menuBtn?.addEventListener('click', () => {
+      const open = navlinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    // Tabs
+    const tabs = document.querySelectorAll('.tab');
+    const panels = [
+      document.getElementById('panel-1'),
+      document.getElementById('panel-2'),
+      document.getElementById('panel-3')
+    ];
+    tabs.forEach((t, idx) => {
+      t.addEventListener('click', () => {
+        tabs.forEach(x => x.setAttribute('aria-selected', 'false'));
+        panels.forEach(p => p.hidden = true);
+        t.setAttribute('aria-selected', 'true');
+        panels[idx].hidden = false;
+      });
+    });
+
+    // Practice builder
+    const independent = document.getElementById('independent');
+    const dependent = document.getElementById('dependent');
+    const subordinator = document.getElementById('subordinator');
+    const order = document.getElementById('order');
+    const sentenceBox = document.getElementById('studentSentence');
+    const feedback = document.getElementById('feedback');
+
+    const startsWithSubordinator = (text) => {
+      const s = text.trim().toLowerCase();
+      return ["because","although","when","if","since","while"].some(w => s.startsWith(w + " "));
+    };
+
+    function normalizeClause(text){
+      return text.trim().replace(/\s+/g, " ");
+    }
+
+    function buildExample(){
+      const ind = normalizeClause(independent.value);
+      let dep = normalizeClause(dependent.value);
+
+      // ensure dependent begins with chosen subordinator
+      const sub = subordinator.value;
+      if (!startsWithSubordinator(dep)) dep = sub + " " + dep.replace(/^(because|although|when|if|since|while)\s+/i, "");
+
+      if (order.value === "ind-first"){
+        return `${ind} ${dep}.`;
+      }
+      // dep-first: comma after dependent clause
+      // Also capitalize first letter
+      const depCap = dep.charAt(0).toUpperCase() + dep.slice(1);
+      return `${depCap}, ${ind.charAt(0).toLowerCase() + ind.slice(1)}.`;
+    }
+
+    function checkGrammar(sentence){
+      const s = sentence.trim();
+      if (!s){
+        return { cls:"warn", msg:"Write a sentence first (or click Auto-Build Example)." };
+      }
+
+      const lower = s.toLowerCase();
+      const subWords = ["because","although","when","if","since","while"];
+      const hasSub = subWords.some(w => lower.includes(" " + w + " ") || lower.startsWith(w + " "));
+      const hasComma = s.includes(",");
+      const looksLikeFragment = startsWithSubordinator(s) && !(/[.!?]$/.test(s) ? true : true) && !s.includes(",") && s.split(" ").length < 8;
+
+      // Heuristics:
+      // - If it starts with subordinator and has no comma, likely missing comma (dep-first)
+      if (startsWithSubordinator(s) && !hasComma){
+        return { cls:"warn", msg:"If your dependent clause comes first, add a comma after it (e.g., “Although…, …”)." };
+      }
+
+      // - If no subordinator, likely not complex (could be compound/simple)
+      if (!hasSub){
+        return { cls:"warn", msg:"This may not be a complex sentence yet. Add a dependent clause using because/although/when/if/since/while." };
+      }
+
+      // - If has subordinator but no clear independent clause (very rough): short + ends after dependent
+      if (looksLikeFragment || (startsWithSubordinator(s) && s.replace(/[.!?]$/, "").split(" ").length < 6)){
+        return { cls:"bad", msg:"This looks like a fragment. Add an independent clause that can stand alone." };
+      }
+
+      // - Comma splice hint: comma + 'and' without subordinator isn't relevant; but we can warn if multiple commas
+      if ((s.match(/,/g) || []).length > 2){
+        return { cls:"warn", msg:"Check punctuation: too many commas can confuse the reader. Keep one main dependent clause." };
+      }
+
+      // - Good enough
+      return { cls:"good", msg:"Nice! This looks like a complex sentence: it uses a subordinator and reads complete." };
+    }
+
+    document.getElementById('buildBtn').addEventListener('click', () => {
+      const built = buildExample();
+      sentenceBox.value = built;
+      const res = checkGrammar(built);
+      feedback.className = "result " + res.cls;
+      feedback.textContent = res.msg;
+    });
+
+    document.getElementById('checkBtn').addEventListener('click', () => {
+      const res = checkGrammar(sentenceBox.value);
+      feedback.className = "result " + res.cls;
+      feedback.textContent = res.msg;
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      independent.value = "I finished my homework";
+      dependent.value = "because I wanted to relax";
+      subordinator.value = "because";
+      order.value = "ind-first";
+      sentenceBox.value = "";
+      feedback.className = "result";
+      feedback.textContent = "Tip: Click “Auto-Build Example” to see a model complex sentence.";
+    });
+
+    // Quiz
+    const answers = { 1:"b", 2:"b", 3:"b" };
+    const chosen = {};
+    const quizButtons = document.querySelectorAll('.quiz');
+    const quizResult = document.getElementById('quizResult');
+
+    quizButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const q = btn.dataset.q;
+        const a = btn.dataset.a;
+        chosen[q] = a;
+
+        // visual selection
+        quizButtons.forEach(b => {
+          if (b.dataset.q === q){
+            b.style.borderColor = "rgba(255,255,255,.12)";
+            b.style.background = "transparent";
+          }
+        });
+        btn.style.borderColor = "rgba(124,92,255,.60)";
+        btn.style.background = "rgba(124,92,255,.14)";
+
+        // score
+        let score = 0;
+        Object.keys(answers).forEach(k => { if (chosen[k] === answers[k]) score++; });
+
+        quizResult.className = "result " + (score === 3 ? "good" : score >= 1 ? "warn" : "bad");
+        quizResult.textContent = `Score: ${score}/3 — ${score === 3 ? "Excellent!" : "Keep going!"}`;
+      });
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
